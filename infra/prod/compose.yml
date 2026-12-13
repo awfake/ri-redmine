@@ -1,0 +1,38 @@
+services:
+  redmine:
+    image: redmine:6.1.7
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT}:3000"
+    environment:
+      REDMINE_DB_POSTGRES: db
+      REDMINE_DB_USERNAME: redmine
+      REDMINE_DB_PASSWORD: ${DB_PASSWORD:?}
+      REDMINE_SECRET_KEY_BASE: ${SECRET_KEY_BASE:?}
+      RAILS_LOG_TO_STDOUT: "1"
+    volumes:
+      - files:/usr/src/redmine/files
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:3000/
+      interval: 1m
+      start_period: 5m
+      start_interval: 5s
+
+  db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U redmine
+      interval: 5s
+
+volumes:
+  files:
+  db:

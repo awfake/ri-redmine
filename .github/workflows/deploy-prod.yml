@@ -1,0 +1,20 @@
+name: deploy-prod
+run-name: deploy ${{ github.event.release.tag_name }} to ri-redmine-prod
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    uses: awfake/infra/.github/workflows/deploy-app.yml@main
+    with:
+      environment: ri-redmine-prod
+      compose: prod
+      dockerfile: "" # No custom image.
+      wait-timeout: 600 # Give it some time to migrate the DB.
+    secrets: inherit
