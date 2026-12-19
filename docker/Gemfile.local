@@ -1,0 +1,2 @@
+gem 'lograge', '~> 0.14'
+gem 'json_tagged_logger', '~> 0.8'

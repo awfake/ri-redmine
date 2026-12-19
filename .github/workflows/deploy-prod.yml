@@ -16,6 +16,5 @@ jobs:
     with:
       environment: ri-redmine-prod
       compose: prod
-      dockerfile: "" # No custom image.
       wait-timeout: 600 # Give it some time to migrate the DB.
     secrets: inherit
